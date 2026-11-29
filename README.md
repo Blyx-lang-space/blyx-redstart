@@ -6,6 +6,9 @@ Update a binary-event model and report uncertainty in its probability. This Blyx
 
 A point estimate alone hides the difference between two observations and two thousand. Return posterior variance with the updated mean. [PyMC, Beta distribution](https://www.pymc.io/projects/docs/en/stable/api/distributions/generated/pymc.Beta.html)
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-redstart](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-redstart.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-redstart)
+
 ## Editor extension
 
 Install **RahulChaube.blyx-redstart** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-redstart-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/redstart#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-redstart-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-redstart-starter-0.1.0.zip)
