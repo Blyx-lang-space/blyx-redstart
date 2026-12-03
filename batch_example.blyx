@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(redstart_batch_header());
+    println!(redstart_batch_record("1.0\t1.0\t1.0\t1.0"));
+    println!(redstart_batch_record("1.0\t1.0\t0.0\t0.0"));
+}

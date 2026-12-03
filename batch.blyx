@@ -1,0 +1,33 @@
+use std::cli;
+use std::text;
+use std::buffer;
+use redstart;
+
+pub fn redstart_batch_header() -> str { "alpha\tbeta\tpositive\tnegative" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn redstart_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 4 { return [-1]; }
+    let raw_alpha = text_trim(args_at(fields, 0));
+    if !text_is_number(raw_alpha) { return [1]; }
+    let alpha = text_number(raw_alpha);
+    let raw_beta = text_trim(args_at(fields, 1));
+    if !text_is_number(raw_beta) { return [2]; }
+    let beta = text_number(raw_beta);
+    let raw_positive = text_trim(args_at(fields, 2));
+    if !text_is_number(raw_positive) { return [3]; }
+    let positive = text_number(raw_positive);
+    let raw_negative = text_trim(args_at(fields, 3));
+    if !text_is_number(raw_negative) { return [4]; }
+    let negative = text_number(raw_negative);
+    let result = redstart_posterior(alpha, beta, positive, negative);
+    if len(result) == 0 { return [-2]; }
+    let mut receipt = buffer_fill(len(result) + 1, 0.0);
+    let mut i = 0;
+    while i < len(result) {
+        receipt = buffer_set(receipt, i + 1, at(result, i));
+        i += 1;
+    }
+    receipt
+}
