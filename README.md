@@ -131,3 +131,7 @@ To process a UTF-8 file, run `blyxc native-run vendor/redstart/batch_cli.blyx --
 The batch command also accepts a wider table with the required columns in any order. For this operation include `alpha, beta, positive, negative`. Extra fields such as a trace identifier are ignored. Missing or repeated required column names reject the header. A row with a different physical field count receives status −1, and subsequent rows still run. Field-specific errors use the original operation's parameter order.
 
 For imports, call `redstart_bind_columns(header)` once and pass the result to `redstart_bound_record(binding, row)` from `vendor::redstart::window`. An empty binding signals an invalid header. Run `blyxc native-run vendor/redstart/batch_cli.blyx -- vendor/redstart/window_sample.tsv` to try a reordered export.
+
+## Import UTF-8 spreadsheet exports
+
+The TSV reader now accepts a UTF-8 byte order mark at the start of the header, including spreadsheet exports with reordered columns. Column names and row data retain their original contents.
